@@ -173,6 +173,19 @@ def generate_launch_description():
         }]
     )
 
+    # Managerul de ciclu de viață dedicat pentru pornirea automată a SLAM-ului
+    slam_lifecycle_manager = Node(
+        package='nav2_lifecycle_manager',
+        executable='lifecycle_manager',
+        name='lifecycle_manager_slam',
+        output='screen',
+        parameters=[{
+            'use_sim_time': True,
+            'autostart': True,
+            'node_names': ['slam_toolbox']
+        }]
+    )
+
     odom_tf_node = Node(
         package="tf2_ros",
         executable="static_transform_publisher",
@@ -229,9 +242,9 @@ def generate_launch_description():
         arguments=[
             '-topic', 'robot_description',
             '-name', 'pupper_v3',
-            '-x', '-2.0',  # Mută robotul la 2 metri în spatele originii (pe axa X negativă)
+            '-x', '-2.0',
             '-y', '0.0',
-            '-z', '1.0'    # Îl menținem la 1 metru înălțime pentru a evita intersecția inițială
+            '-z', '1.0'
         ],
         output='screen'
     )
@@ -255,7 +268,8 @@ def generate_launch_description():
         robot_controller_spawner,
         rviz_node,                                                                       
         static_tf_node,                                      
-        slam_node,                                          
+        slam_node,
+        slam_lifecycle_manager,  # <-- Configurarea automată activată aici
         odom_tf_node,                                      
         initial_map_server,
         lifecycle_manager_node,

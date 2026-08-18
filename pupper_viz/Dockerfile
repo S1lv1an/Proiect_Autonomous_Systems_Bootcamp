@@ -22,6 +22,7 @@ RUN apt-get -o Acquire::AllowInsecureRepositories=true \
         ros-jazzy-ros-gz-sim \
         ros-jazzy-ros-gz-bridge \
         ros-jazzy-ros-gz-interfaces \
+        ros-jazzy-teleop-twist-keyboard \
         wmctrl x11-utils \
         git \
     && rm -rf /var/lib/apt/lists/*
